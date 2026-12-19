@@ -29,7 +29,31 @@ To create an **abstract class** named `Shape` with an **abstract method** `calcu
 ---
 
 ## 💻 Program
+from abc import ABC, abstractmethod
 
+class Shape(ABC):
+    @abstractmethod
+    def calculate_area(self):
+        pass
+
+class Rectangle(Shape):
+    def calculate_area(self):
+        l = int(input("Enter length: "))
+        b = int(input("Enter breadth: "))
+        print("Rectangle Area:", l * b)
+
+class Circle(Shape):
+    def calculate_area(self):
+        r = int(input("Enter radius: "))
+        print("Circle Area:", 3.14 * r * r)
+
+r = Rectangle()
+c = Circle()
+
+r.calculate_area()
+c.calculate_area()
 ## Output
+<img width="577" height="125" alt="image" src="https://github.com/user-attachments/assets/a37789ab-7446-40d7-a997-86d3ff11a544" />
 
 ## Result
+Thus,**abstract class** named `Shape` with an **abstract method** `calculate_area`, and implement this method in two subclasses: `Rectangle` and `Circle`.
